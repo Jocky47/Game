@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Game</title>
+  <style>
+    body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      background:#0f172a;
+      color:white;
+      font-family:Arial;
+    }
+
+    #box{
+      width:120px;
+      height:120px;
+      background:#22c55e;
+      border-radius:12px;
+      margin:20px;
+      cursor:pointer;
+    }
+
+    button{
+      padding:10px 20px;
+      font-size:16px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Click Game</h1>
+<h2 id="score">Score: 0</h2>
+<h2 id="timer">Time: 10</h2>
+
+<div id="box"></div>
+<button onclick="startGame()">Start Game</button>
+
+<script>
+let score = 0;
+let time = 10;
+let interval;
+
+const box = document.getElementById("box");
+const scoreEl = document.getElementById("score");
+const timerEl = document.getElementById("timer");
+
+box.addEventListener("click", () => {
+  if(time > 0){
+    score++;
+    scoreEl.textContent = "Score: " + score;
+  }
+});
+
+function startGame(){
+  score = 0;
+  time = 10;
+  scoreEl.textContent = "Score: 0";
+  timerEl.textContent = "Time: 10";
+
+  clearInterval(interval);
+
+  interval = setInterval(() => {
+    time--;
+    timerEl.textContent = "Time: " + time;
+
+    if(time <= 0){
+      clearInterval(interval);
+      alert("Game Over! Your score: " + score);
+    }
+  },1000);
+}
+</script>
+
+</body>
+</html>

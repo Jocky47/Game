@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangman Game</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    padding: 30px;
+}
+
+.game-box {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    margin: auto;
+}
+
+#word {
+    font-size: 28px;
+    letter-spacing: 10px;
+    margin: 20px 0;
+}
+
+#letters button {
+    margin: 5px;
+    padding: 8px;
+    width: 40px;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+    background: #667eea;
+    color: white;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Hangman Game</h1>
+
+<div class="game-box">
+    <p>Wrong Attempts Left: <span id="attempts">6</span></p>
+    <div id="word"></div>
+    <div id="letters"></div>
+    <p id="message"></p>
+    <button onclick="restartGame()">Restart</button>
+</div>
+
+<script>
+let words = ["javascript", "computer", "school", "teacher", "coding"];
+let chosenWord = "";
+let guessedLetters = [];
+let attemptsLeft = 6;
+
+function startGame() {
+    chosenWord = words[Math.floor(Math.random() * words.length)];
+    guessedLetters = [];
+    attemptsLeft = 6;
+    document.getElementById("attempts").textContent = attemptsLeft;
+    document.getElementById("message").textContent = "";
+    displayWord();
+    createLetterButtons();
+}
+
+function displayWord() {
+    let display = "";
+    for (let letter of chosenWord) {
+        if (guessedLetters.includes(letter)) {
+            display += letter + " ";
+        } else {
+            display += "_ ";
+        }
+    }
+    document.getElementById("word").textContent = display;
+
+    if (!display.includes("_")) {
+        document.getElementById("message").textContent = "🎉 You Win!";
+        disableAllButtons();
+    }
+}
+
+function createLetterButtons() {
+    let lettersDiv = document.getElementById("letters");
+    lettersDiv.innerHTML = "";
+    for (let i = 97; i <= 122; i++) {
+        let button = document.createElement("button");
+        button.textContent = String.fromCharCode(i);
+        button.onclick = function() {
+            handleGuess(this.textContent);
+            this.disabled = true;
+        };
+        lettersDiv.appendChild(button);
+    }
+}
+
+function handleGuess(letter) {
+    if (chosenWord.includes(letter)) {
+        guessedLetters.push(letter);
+    } else {
+        attemptsLeft--;
+        document.getElementById("attempts").textContent = attemptsLeft;
+    }
+
+    if (attemptsLeft === 0) {
+        document.getElementById("message").textContent = 
+            "💀 Game Over! The word was: " + chosenWord;
+        disableAllButtons();
+    }
+
+    displayWord();
+}
+
+function disableAllButtons() {
+    let buttons = document.querySelectorAll("#letters button");
+    buttons.forEach(btn => btn.disabled = true);
+}
+
+function restartGame() {
+    startGame();
+}
+
+startGame();
+</script>
+
+</body>
+</html>

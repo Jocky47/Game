@@ -1,0 +1,37 @@
+
+    body{
+      font-family:Arial;
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .game{
+      background:#1e293b;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      width:320px;
+    }
+
+    input{
+      padding:8px;
+      width:80%;
+      margin:10px 0;
+      font-size:16px;
+    }
+
+    button{
+      padding:8px 15px;
+      margin:5px;
+      cursor:pointer;
+    }
+
+    #message{
+      margin-top:15px;
+      font-weight:bold;
+    }
+ 

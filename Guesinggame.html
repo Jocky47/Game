@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mystery Guessing Game</title>
+  <link rel="stylesheet" href="Guesinggame.css">
+</head>
+<body>
+
+<div class="game">
+  <h2>🎯 Guess the Number</h2>
+  <p>I'm thinking of a number between 1 and 20</p>
+
+  <input type="number" id="guessInput" placeholder="Enter your guess">
+  <br>
+  <button onclick="checkGuess()">Guess</button>
+  <button onclick="restartGame()">Restart</button>
+
+  <p>Attempts left: <span id="attempts">7</span></p>
+  <p id="message"></p>
+</div>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 20) + 1;
+let attemptsLeft = 7;
+
+function checkGuess(){
+  const guess = Number(document.getElementById("guessInput").value);
+  const message = document.getElementById("message");
+  const attempts = document.getElementById("attempts");
+
+  if(attemptsLeft <= 0){
+    message.textContent = "Game Over! The number was " + secretNumber;
+    return;
+  }
+
+  if(guess === secretNumber){
+    message.textContent = "🎉 Correct! You win!";
+  } 
+  else if(guess < secretNumber){
+    message.textContent = "📉 Too low!";
+    attemptsLeft--;
+  } 
+  else {
+    message.textContent = "📈 Too high!";
+    attemptsLeft--;
+  }
+
+  attempts.textContent = attemptsLeft;
+
+  if(attemptsLeft === 0 && guess !== secretNumber){
+    message.textContent = "❌ Game Over! The number was " + secretNumber;
+  }
+}
+
+function restartGame(){
+  secretNumber = Math.floor(Math.random() * 20) + 1;
+  attemptsLeft = 7;
+  document.getElementById("attempts").textContent = attemptsLeft;
+  document.getElementById("message").textContent = "";
+  document.getElementById("guessInput").value = "";
+}
+</script>
+
+</body>
+</html>

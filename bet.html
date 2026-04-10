@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Betting Game</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4e73df, #1cc88a);
+    text-align: center;
+    padding: 40px;
+    color: white;
+}
+
+.game-container {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    margin: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+input {
+    padding: 8px;
+    margin: 10px 0;
+    width: 90%;
+}
+
+button {
+    padding: 10px;
+    width: 100%;
+    background-color: #4e73df;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #2e59d9;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Number Betting Game</h1>
+
+<div class="game-container">
+    <p>Balance: $<span id="balance">100</span></p>
+
+    <input type="number" id="bet" placeholder="Enter bet amount">
+    <input type="number" id="guess" placeholder="Guess (1-10)">
+
+    <button onclick="playGame()">Place Bet</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let balance = 100;
+
+function playGame() {
+
+    let bet = Number(document.getElementById("bet").value);
+    let guess = Number(document.getElementById("guess").value);
+    let message = document.getElementById("message");
+
+    if (bet > balance) {
+        message.textContent = "❌ Not enough balance!";
+        return;
+    }
+
+    if (bet <= 0) {
+        message.textContent = "❌ Enter a valid bet!";
+        return;
+    }
+
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+    if (guess === secretNumber) {
+        balance += bet;
+        message.textContent = "🎉 You won! The number was " + secretNumber;
+    } else {
+        balance -= bet;
+        message.textContent = "❌ You lost! The number was " + secretNumber;
+    }
+
+    document.getElementById("balance").textContent = balance;
+
+    if (balance <= 0) {
+        message.textContent = "💀 Game Over! You ran out of money!";
+    }
+}
+</script>
+
+</body>
+</html>
